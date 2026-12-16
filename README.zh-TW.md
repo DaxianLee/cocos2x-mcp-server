@@ -12,6 +12,8 @@ vberAI Cocos MCP 讓 AI 助理讀取場景、建立 UI、管理預製體、編�
 
 **Cocos Creator 2.4.x** · **16 個工具 · 138 項操作 · 7 個知識主題**
 
+**[下載 v1.1.4](https://github.com/DaxianLee/cocos2x-mcp-server/releases/tag/v1.1.4)**　·　[Windows ZIP](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-windows.zip)　·　[Linux ZIP](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-linux.zip)　·　[macOS ZIP](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-macos.zip)　·　[SHA-256 校驗清單](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-SHA256SUMS.txt)
+
 在 macOS 透過 Cocos Dashboard 匯入隔離專案，使用 Creator 2.4.13 實測了全部 138 個操作。其他版本與參數組合尚未逐一驗證。[測試紀錄與重現步驟](docs/verification.md)
 
 [完整工具表](docs/tools.md) · [vberAI Studio](https://www.vberai.com/zh-CN/studio) · [GitHub](https://github.com/DaxianLee/cocos2x-mcp-server) · [Issues](https://github.com/DaxianLee/cocos2x-mcp-server/issues)
@@ -51,9 +53,9 @@ vberAI Cocos MCP 讓 AI 助理讀取場景、建立 UI、管理預製體、編�
 
 | OS | ZIP · v1.1.4 | PowerShell / Bash |
 | --- | --- | --- |
-| Windows | `cocos2x-mcp-server-1.1.4-windows.zip` | `.\install-windows.ps1 -ProjectPath "D:\Games\My Game"` |
-| Linux | `cocos2x-mcp-server-1.1.4-linux.zip` | `bash ./install-linux.sh "/home/me/My Game"` |
-| macOS | `cocos2x-mcp-server-1.1.4-macos.zip` | `bash ./install-macos.sh "/Users/me/My Game"` |
+| Windows | [`cocos2x-mcp-server-1.1.4-windows.zip`](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-windows.zip) | `.\install-windows.ps1 -ProjectPath "D:\Games\My Game"` |
+| Linux | [`cocos2x-mcp-server-1.1.4-linux.zip`](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-linux.zip) | `bash ./install-linux.sh "/home/me/My Game"` |
+| macOS | [`cocos2x-mcp-server-1.1.4-macos.zip`](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-macos.zip) | `bash ./install-macos.sh "/Users/me/My Game"` |
 
 也可以手動複製解壓後的資料夾到下列位置。請先備份並移走舊版，安裝程式不會覆寫。
 

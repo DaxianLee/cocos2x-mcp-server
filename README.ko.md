@@ -12,6 +12,8 @@ vberAI Cocos MCP로 현재 프로젝트의 씬 구조를 살펴보고 UI를 만�
 
 **Cocos Creator 2.4.x** · **도구 16개 · 작업 138개 · 지식 주제 7개**
 
+**[v1.1.4 다운로드](https://github.com/DaxianLee/cocos2x-mcp-server/releases/tag/v1.1.4)**　·　[Windows ZIP](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-windows.zip)　·　[Linux ZIP](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-linux.zip)　·　[macOS ZIP](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-macos.zip)　·　[SHA-256 체크섬](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-SHA256SUMS.txt)
+
 macOS에서 Cocos Dashboard로 가져온 별도 테스트 프로젝트를 사용해 Creator 2.4.13의 138개 작업을 모두 확인했습니다. 다른 버전과 모든 매개변수 조합은 검증하지 않았습니다. [테스트 기록](docs/verification.md)
 
 [도구 목록](docs/tools.md) · [vberAI Studio](https://www.vberai.com/zh-CN/studio) · [GitHub](https://github.com/DaxianLee/cocos2x-mcp-server) · [Issues](https://github.com/DaxianLee/cocos2x-mcp-server/issues)
@@ -51,9 +53,9 @@ Creator를 닫고 운영체제에 맞는 ZIP을 모두 풀어 주세요. 압축�
 
 | OS | ZIP · v1.1.4 | PowerShell / Bash |
 | --- | --- | --- |
-| Windows | `cocos2x-mcp-server-1.1.4-windows.zip` | `.\install-windows.ps1 -ProjectPath "D:\Games\My Game"` |
-| Linux | `cocos2x-mcp-server-1.1.4-linux.zip` | `bash ./install-linux.sh "/home/me/My Game"` |
-| macOS | `cocos2x-mcp-server-1.1.4-macos.zip` | `bash ./install-macos.sh "/Users/me/My Game"` |
+| Windows | [`cocos2x-mcp-server-1.1.4-windows.zip`](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-windows.zip) | `.\install-windows.ps1 -ProjectPath "D:\Games\My Game"` |
+| Linux | [`cocos2x-mcp-server-1.1.4-linux.zip`](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-linux.zip) | `bash ./install-linux.sh "/home/me/My Game"` |
+| macOS | [`cocos2x-mcp-server-1.1.4-macos.zip`](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-macos.zip) | `bash ./install-macos.sh "/Users/me/My Game"` |
 
 압축을 푼 폴더를 아래 경로로 직접 복사해도 됩니다. 설치 프로그램은 기존 확장 기능을 덮어쓰지 않습니다. 이전 버전을 백업한 뒤 다른 곳으로 옮기세요.
 

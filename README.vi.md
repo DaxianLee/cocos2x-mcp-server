@@ -12,6 +12,8 @@ vberAI Cocos MCP kết nối trợ lý với dự án đang mở để kiểm tr
 
 **Cocos Creator 2.4.x** · **16 công cụ · 138 thao tác · 7 chủ đề tra cứu**
 
+**[Tải xuống v1.1.4](https://github.com/DaxianLee/cocos2x-mcp-server/releases/tag/v1.1.4)**　·　[Windows ZIP](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-windows.zip)　·　[Linux ZIP](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-linux.zip)　·　[macOS ZIP](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-macos.zip)　·　[Mã kiểm tra SHA-256](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-SHA256SUMS.txt)
+
 Đã kiểm tra cả 138 thao tác trên Creator 2.4.13 cho macOS bằng dự án riêng nhập qua Cocos Dashboard. Chưa kiểm tra các phiên bản khác và mọi tổ hợp tham số. [Kết quả](docs/verification.md)
 
 [Danh mục công cụ](docs/tools.md) · [vberAI Studio](https://www.vberai.com/zh-CN/studio) · [GitHub](https://github.com/DaxianLee/cocos2x-mcp-server) · [Issues](https://github.com/DaxianLee/cocos2x-mcp-server/issues)
@@ -51,9 +53,9 @@ Muốn đổi chủ đề mà vẫn giữ vị trí các nút? Nhập PSD, thi�
 
 | OS | ZIP · v1.1.4 | PowerShell / Bash |
 | --- | --- | --- |
-| Windows | `cocos2x-mcp-server-1.1.4-windows.zip` | `.\install-windows.ps1 -ProjectPath "D:\Games\My Game"` |
-| Linux | `cocos2x-mcp-server-1.1.4-linux.zip` | `bash ./install-linux.sh "/home/me/My Game"` |
-| macOS | `cocos2x-mcp-server-1.1.4-macos.zip` | `bash ./install-macos.sh "/Users/me/My Game"` |
+| Windows | [`cocos2x-mcp-server-1.1.4-windows.zip`](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-windows.zip) | `.\install-windows.ps1 -ProjectPath "D:\Games\My Game"` |
+| Linux | [`cocos2x-mcp-server-1.1.4-linux.zip`](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-linux.zip) | `bash ./install-linux.sh "/home/me/My Game"` |
+| macOS | [`cocos2x-mcp-server-1.1.4-macos.zip`](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-macos.zip) | `bash ./install-macos.sh "/Users/me/My Game"` |
 
 Bạn cũng có thể chép thư mục đã giải nén vào vị trí dưới đây. Hãy sao lưu và di chuyển bản cũ trước. Trình cài đặt không ghi đè lên tiện ích đã có.
 

@@ -12,6 +12,8 @@ Con vberAI Cocos MCP puedes consultar la escena abierta, crear interfaces, gesti
 
 **Cocos Creator 2.4.x** · **16 herramientas · 138 acciones · 7 temas de consulta**
 
+**[Descargar v1.1.4](https://github.com/DaxianLee/cocos2x-mcp-server/releases/tag/v1.1.4)**　·　[Windows ZIP](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-windows.zip)　·　[Linux ZIP](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-linux.zip)　·　[macOS ZIP](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-macos.zip)　·　[Sumas SHA-256](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-SHA256SUMS.txt)
+
 Probamos las 138 acciones en Creator 2.4.13 para macOS con un proyecto aislado importado desde Cocos Dashboard. No se verificaron todas las combinaciones de parámetros ni otras versiones. [Resultados](docs/verification.md)
 
 [Catálogo de herramientas](docs/tools.md) · [vberAI Studio](https://www.vberai.com/zh-CN/studio) · [GitHub](https://github.com/DaxianLee/cocos2x-mcp-server) · [Issues](https://github.com/DaxianLee/cocos2x-mcp-server/issues)
@@ -51,9 +53,9 @@ Cierra Creator y descomprime el ZIP de tu sistema por completo. Desde la carpeta
 
 | OS | ZIP · v1.1.4 | PowerShell / Bash |
 | --- | --- | --- |
-| Windows | `cocos2x-mcp-server-1.1.4-windows.zip` | `.\install-windows.ps1 -ProjectPath "D:\Games\My Game"` |
-| Linux | `cocos2x-mcp-server-1.1.4-linux.zip` | `bash ./install-linux.sh "/home/me/My Game"` |
-| macOS | `cocos2x-mcp-server-1.1.4-macos.zip` | `bash ./install-macos.sh "/Users/me/My Game"` |
+| Windows | [`cocos2x-mcp-server-1.1.4-windows.zip`](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-windows.zip) | `.\install-windows.ps1 -ProjectPath "D:\Games\My Game"` |
+| Linux | [`cocos2x-mcp-server-1.1.4-linux.zip`](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-linux.zip) | `bash ./install-linux.sh "/home/me/My Game"` |
+| macOS | [`cocos2x-mcp-server-1.1.4-macos.zip`](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-macos.zip) | `bash ./install-macos.sh "/Users/me/My Game"` |
 
 También puedes copiar la carpeta extraída a la ruta indicada. Haz una copia de la versión anterior y muévela antes de instalar. El script no sobrescribe una instalación existente.
 

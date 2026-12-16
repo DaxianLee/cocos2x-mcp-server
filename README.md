@@ -12,6 +12,8 @@
 
 **Creator 2.4.x**　·　**16 个工具**　·　**138 个操作（含 7 个知识查询）**
 
+**[下载 v1.1.4](https://github.com/DaxianLee/cocos2x-mcp-server/releases/tag/v1.1.4)**　·　[Windows ZIP](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-windows.zip)　·　[Linux ZIP](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-linux.zip)　·　[macOS ZIP](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-macos.zip)　·　[SHA-256 校验清单](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-SHA256SUMS.txt)
+
 在 macOS 上通过 Cocos Dashboard 导入隔离工程，使用 Creator 2.4.13 实测了全部 138 个操作。其他版本和参数组合尚未逐一验证。截图来自连接本机服务的 2.x 编译面板，在隔离的 Chromium 中生成。[测试记录与复现方法](docs/verification.md)
 
 [快速开始](#快速开始)　/　[完整工具表](docs/tools.md)　/　[常见问题](#常见问题)　/　[vberAI Studio ↗](https://www.vberai.com/zh-CN/studio)　/　[GitHub](https://github.com/DaxianLee/cocos2x-mcp-server)　/　[反馈问题 ↗](https://github.com/DaxianLee/cocos2x-mcp-server/issues)
@@ -52,13 +54,13 @@ Cocos Creator 2.4.x 项目请直接查看[快速开始](#快速开始)。其他�
 
 **离线安装**
 
-关闭 Creator。选用与系统对应的 ZIP，或按下方说明从源码打包。校验 `releases/cocos2x-mcp-server-1.1.4-SHA256SUMS.txt` 后完整解压。压缩包内已含运行依赖，离线安装无需 npm。请从解压目录执行命令，将示例路径替换为含 `assets/` 和 `project.json` 或 `settings/project.json` 的 Creator 2.x 项目根目录。
+关闭 Creator。从下表下载对应系统的 ZIP，或按下方说明从源码打包。将 ZIP 的 SHA-256 与[SHA-256 校验清单](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-SHA256SUMS.txt)中对应文件的值比对，一致后再完整解压。压缩包内已含运行依赖，离线安装无需 npm。请从解压目录执行命令，将示例路径替换为含 `assets/` 和 `project.json` 或 `settings/project.json` 的 Creator 2.x 项目根目录。
 
 | OS | ZIP · v1.1.4 | PowerShell / Bash |
 | --- | --- | --- |
-| Windows | `cocos2x-mcp-server-1.1.4-windows.zip` | `.\install-windows.ps1 -ProjectPath "D:\Games\My Game"` |
-| Linux | `cocos2x-mcp-server-1.1.4-linux.zip` | `bash ./install-linux.sh "/home/me/My Game"` |
-| macOS | `cocos2x-mcp-server-1.1.4-macos.zip` | `bash ./install-macos.sh "/Users/me/My Game"` |
+| Windows | [`cocos2x-mcp-server-1.1.4-windows.zip`](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-windows.zip) | `.\install-windows.ps1 -ProjectPath "D:\Games\My Game"` |
+| Linux | [`cocos2x-mcp-server-1.1.4-linux.zip`](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-linux.zip) | `bash ./install-linux.sh "/home/me/My Game"` |
+| macOS | [`cocos2x-mcp-server-1.1.4-macos.zip`](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-macos.zip) | `bash ./install-macos.sh "/Users/me/My Game"` |
 
 也可把解压出的 `cocos2x-mcp-server` 文件夹手动复制到项目的 `packages/` 目录。最终应有 `packages/cocos2x-mcp-server/package.json` 和 `packages/cocos2x-mcp-server/dist/main.js`。安装脚本会拒绝覆盖旧版。
 

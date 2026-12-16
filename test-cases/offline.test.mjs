@@ -380,29 +380,34 @@ test('20 locales, explicit external link and 11 matching README files',async()=>
         'https://github.com/DaxianLee/unity-mcp-server',
         'https://github.com/DaxianLee/godot-mcp'
     ];
+    const download=repo+'/releases/download/v'+version+'/cocos2x-mcp-server-'+version+'-';
+    const releaseLinks=[
+        repo+'/releases/tag/v'+version,
+        ...['windows.zip','linux.zip','macos.zip','SHA256SUMS.txt'].map(file=>download+file)
+    ];
     const sent=[];const mod={exports:{}};
     runInNewContext(read('static/external-links.js'),{module:mod,require:id=>{
         assert.equal(id,'electron');return {shell:{openExternal:url=>sent.push(url)}};
     }});
     assert.deepEqual(sent,[]);
     await assert.rejects(mod.exports('https://invalid.example'), /Unsupported/);
-    for(const url of [repo+'/issues/new',repo+'.git',repo+'/releases',...relatedRepos])
+    for(const url of [repo+'/issues/new',repo+'.git',repo+'/releases',...relatedRepos,...releaseLinks])
         await assert.rejects(mod.exports(url),/Unsupported/);
     for(const url of [studio,repo,issues])await mod.exports(url);
     assert.deepEqual(sent,[studio,repo,issues]);
     assert.equal(Object.keys(locales).length,20);
     for(const locale of Object.values(locales))for(const key of ['server_tab','tools_tab','config_tab','contact_tab','open_vberai','profiles','update_auto','update_installed','update_retry','update_failed','update_download','update_close','check_for_updates','update_checking','update_available_title','update_changelog','update_changelog_empty','update_skip_version','update_no_update'])assert.ok(locale[key],key);
-    const readmeRepos=[repo,issues,...relatedRepos];
+    const readmeLinks=[repo,issues,...relatedRepos,...releaseLinks];
     const docs=readdirSync('.').filter(f=>/^README.*\.md$/.test(f));
     assert.equal(docs.length,11);
     for(const file of docs){
         const md=read(file);
-        for(const url of readmeRepos)assert.ok(md.includes(']('+url+')'),file+' missing link to '+url);
+        for(const url of readmeLinks)assert.ok(md.includes(']('+url+')'),file+' missing link to '+url);
         for(const word of [studio,'https://vberai.com/','static/contact/wechat.jpg','Aaron@vberai.com','2.4.13','138','4000/mcp','4000/health',
             'packages/cocos2x-mcp-server','npm ci','npm run package','npm run test:packages',version+'-windows.zip',version+'-linux.zip',version+'-macos.zip'])assert.ok(md.includes(word),file+' '+word);
         for(const ref of md.matchAll(/\]\(([^)]+)\)|src="([^"]+)"/g)){
             const target=ref[1]||ref[2];
-            if(target.includes('github.com'))assert.ok(readmeRepos.includes(target),file+' unexpected GitHub destination');
+            if(target.includes('github.com'))assert.ok(readmeLinks.includes(target),file+' unexpected GitHub destination');
             if(/^(?:https?:|mailto:|#)/.test(target))continue;
             assert.ok(!target.startsWith('/')&&existsSync(target),file+' '+target);
         }

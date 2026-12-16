@@ -12,6 +12,8 @@
 
 **Creator 2.4.x**　·　**16 tools**　·　**138 actions including 7 knowledge queries**
 
+**[Download v1.1.4](https://github.com/DaxianLee/cocos2x-mcp-server/releases/tag/v1.1.4)**　·　[Windows ZIP](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-windows.zip)　·　[Linux ZIP](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-linux.zip)　·　[macOS ZIP](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-macos.zip)　·　[SHA-256 checksums](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-SHA256SUMS.txt)
+
 All 138 actions were exercised in Creator 2.4.13 on macOS using an isolated project imported through Cocos Dashboard. Other versions and parameter combinations have not been exhaustively tested. Screenshots show the compiled 2.x panel connected to a local server in Chromium. [Test record and reproduction steps](docs/verification.md)
 
 [Quick start](#quick-start)　/　[Tool reference](docs/tools.md)　/　[Troubleshooting](#troubleshooting)　/　[vberAI Studio ↗](https://www.vberai.com/zh-CN/studio)　/　[GitHub](https://github.com/DaxianLee/cocos2x-mcp-server)　/　[Report an issue ↗](https://github.com/DaxianLee/cocos2x-mcp-server/issues)
@@ -52,13 +54,13 @@ Need a new theme without rebuilding the menu? Bring a PSD, a Figma design or an 
 
 **Offline installation**
 
-Close Creator. Use the ZIP for your OS or build it from source below. Compare its SHA-256 with `releases/cocos2x-mcp-server-1.1.4-SHA256SUMS.txt` and extract the entire archive. Runtime dependencies are included, so offline installation needs no npm. Run the command from the extracted directory. Replace the sample path with a Creator 2.x project containing `assets/` and either `project.json` or `settings/project.json`.
+Close Creator. Download the ZIP for your OS from the table or build it from source below. Check the file against the [SHA-256 checksums](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-SHA256SUMS.txt) before extracting the entire archive. Runtime dependencies are included, so offline installation needs no npm. Run the command from the extracted directory. Replace the sample path with a Creator 2.x project containing `assets/` and either `project.json` or `settings/project.json`.
 
 | OS | ZIP · v1.1.4 | PowerShell / Bash |
 | --- | --- | --- |
-| Windows | `cocos2x-mcp-server-1.1.4-windows.zip` | `.\install-windows.ps1 -ProjectPath "D:\Games\My Game"` |
-| Linux | `cocos2x-mcp-server-1.1.4-linux.zip` | `bash ./install-linux.sh "/home/me/My Game"` |
-| macOS | `cocos2x-mcp-server-1.1.4-macos.zip` | `bash ./install-macos.sh "/Users/me/My Game"` |
+| Windows | [`cocos2x-mcp-server-1.1.4-windows.zip`](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-windows.zip) | `.\install-windows.ps1 -ProjectPath "D:\Games\My Game"` |
+| Linux | [`cocos2x-mcp-server-1.1.4-linux.zip`](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-linux.zip) | `bash ./install-linux.sh "/home/me/My Game"` |
+| macOS | [`cocos2x-mcp-server-1.1.4-macos.zip`](https://github.com/DaxianLee/cocos2x-mcp-server/releases/download/v1.1.4/cocos2x-mcp-server-1.1.4-macos.zip) | `bash ./install-macos.sh "/Users/me/My Game"` |
 
 For manual installation, copy the extracted `cocos2x-mcp-server` directory to your project's `packages/`. Check for `packages/cocos2x-mcp-server/package.json` and `packages/cocos2x-mcp-server/dist/main.js`. The installer refuses to overwrite an existing extension.
 
