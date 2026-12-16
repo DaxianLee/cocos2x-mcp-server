@@ -1,0 +1,18 @@
+{
+    "compilerOptions": {
+        "target": "ES2017",
+        "module": "commonjs",
+        "outDir": "dist",
+        "rootDir": "source",
+        "strict": false,
+        "esModuleInterop": true,
+        "skipLibCheck": true,
+        "forceConsistentCasingInFileNames": true,
+        "resolveJsonModule": true,
+        "declaration": false,
+        "sourceMap": false,
+        "lib": ["ES2017", "DOM"]
+    },
+    "include": ["source/**/*.ts"],
+    "exclude": ["node_modules", "dist", "test-cases"]
+}

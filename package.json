@@ -1,0 +1,60 @@
+{
+  "name": "cocos2x-mcp-server",
+  "version": "1.1.4",
+  "author": "LiDaxian",
+  "main": "dist/main.js",
+  "scene-script": "dist/scene-bridge/scene-script.js",
+  "panel": {
+    "main": "panel/index.js",
+    "type": "dockable",
+    "title": "vberAI · Cocos MCP 2.x",
+    "width": 760,
+    "height": 820,
+    "min-width": 560,
+    "min-height": 680
+  },
+  "private": true,
+  "description": "vberAI · Local MCP server for Cocos Creator 2.4.x",
+  "homepage": "https://vberai.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DaxianLee/cocos2x-mcp-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DaxianLee/cocos2x-mcp-server/issues"
+  },
+  "main-menu": {
+    "i18n:MAIN_MENU.package.title/vberAI · Cocos MCP 2.x": {
+      "message": "cocos2x-mcp-server:open"
+    }
+  },
+  "scripts": {
+    "build": "tsc && node scripts/validate-schemas.js",
+    "build:prod": "tsc -p tsconfig.production.json && node scripts/validate-schemas.js",
+    "watch": "tsc -w",
+    "test": "npm run test:offline && npm run test:regression",
+    "test:offline": "node --test test-cases/offline.test.mjs test-cases/updates.test.mjs && node scripts/tool-reference.js --check",
+    "test:regression": "node test-cases/test-regression.mjs",
+    "test:benchmark": "node test-cases/mcp-benchmark.mjs",
+    "test:ui": "node test-cases/panel.mjs",
+    "docs:tools": "node scripts/tool-reference.js",
+    "package": "node scripts/package.mjs all",
+    "package:windows": "node scripts/package.mjs windows",
+    "package:linux": "node scripts/package.mjs linux",
+    "package:macos": "node scripts/package.mjs macos",
+    "test:packages": "node --test test-cases/packages.test.mjs",
+    "test:creator:fixture": "node test-cases/creator-fixture.mjs",
+    "test:creator": "node test-cases/creator-live.mjs",
+    "test:public": "node scripts/audit.mjs"
+  },
+  "dependencies": {
+    "@iarna/toml": "2.2.5",
+    "vue": "3.5.47"
+  },
+  "devDependencies": {
+    "@types/node": "18.19.119",
+    "fflate": "0.8.3",
+    "puppeteer-core": "26.2.0",
+    "typescript": "5.8.3"
+  }
+}

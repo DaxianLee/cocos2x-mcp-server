@@ -1,0 +1,366 @@
+{
+  "version": "1.1.4",
+  "editor": "2.4.13",
+  "platform": "macOS",
+  "macosZipSHA256": "4d6d45371ed545b6d24866028f77256a7871b95775e099b45b3c47a8c6612064",
+  "positiveChecks": 165,
+  "actions": {
+    "cocos_animation": [
+      "batch_file",
+      "change_sample",
+      "change_speed",
+      "change_wrap_mode",
+      "create_clip",
+      "pause",
+      "play",
+      "preset",
+      "preset_list",
+      "query_clip_info",
+      "query_clips",
+      "query_state",
+      "resume",
+      "stop"
+    ],
+    "cocos_asset": [
+      "copy",
+      "create",
+      "delete",
+      "find_by_name",
+      "import",
+      "import_folder",
+      "move",
+      "query_info",
+      "query_path",
+      "query_url",
+      "query_uuid",
+      "refresh",
+      "reimport",
+      "save",
+      "search",
+      "set_image_import_type",
+      "set_image_sprite_frame",
+      "set_sprite_border"
+    ],
+    "cocos_builder": [
+      "build"
+    ],
+    "cocos_capture": [
+      "node_snapshot",
+      "scene_snapshot",
+      "screenshot"
+    ],
+    "cocos_component": [
+      "add",
+      "batch_click_event",
+      "click_event",
+      "info",
+      "list",
+      "remove",
+      "set_property"
+    ],
+    "cocos_composite": [
+      "batch",
+      "batch_create_button",
+      "batch_create_editbox",
+      "batch_create_image",
+      "batch_create_label",
+      "batch_create_progressbar",
+      "batch_create_slider",
+      "batch_create_toggle",
+      "create_button",
+      "create_editbox",
+      "create_graphics",
+      "create_image",
+      "create_label",
+      "create_layout",
+      "create_mask",
+      "create_pageview",
+      "create_progressbar",
+      "create_richtext",
+      "create_scrollview",
+      "create_slider",
+      "create_spine",
+      "create_toggle",
+      "create_togglecontainer",
+      "setup_widget"
+    ],
+    "cocos_editor": [
+      "console_clear",
+      "console_logs",
+      "editor_info",
+      "mcp_log_clear",
+      "mcp_log_read",
+      "project_info",
+      "project_settings",
+      "refresh_preview",
+      "run",
+      "stop"
+    ],
+    "cocos_knowledge": [
+      "best_practices",
+      "component_properties",
+      "layout_patterns",
+      "node_structure",
+      "tool_guide",
+      "ui_design_rules",
+      "widget_strategy"
+    ],
+    "cocos_label": [
+      "batch_set_font",
+      "batch_set_style",
+      "info",
+      "list",
+      "set_font",
+      "set_outline",
+      "set_shadow",
+      "set_style",
+      "set_text"
+    ],
+    "cocos_node": [
+      "create",
+      "delete",
+      "duplicate",
+      "find",
+      "info",
+      "list",
+      "modify",
+      "move",
+      "tree"
+    ],
+    "cocos_prefab": [
+      "apply",
+      "create",
+      "delete",
+      "edit_enter",
+      "edit_exit",
+      "edit_save",
+      "edit_test",
+      "info",
+      "instantiate",
+      "list",
+      "revert",
+      "unlink",
+      "validate"
+    ],
+    "cocos_scene": [
+      "create",
+      "get_info",
+      "hierarchy",
+      "is_ready",
+      "list",
+      "open",
+      "save"
+    ],
+    "cocos_spine": [
+      "info",
+      "list_animations",
+      "list_skins",
+      "set_animation",
+      "set_property",
+      "set_skin"
+    ],
+    "cocos_template": [
+      "apply",
+      "list"
+    ],
+    "cocos_validate": [
+      "hierarchy",
+      "layout",
+      "references"
+    ],
+    "cocos_view": [
+      "camera_focus",
+      "camera_reset",
+      "gizmo_tool",
+      "gizmo_tool_query",
+      "status"
+    ]
+  },
+  "rejectedAsExpected": [
+    "asset.create",
+    "asset.copy",
+    "asset.move",
+    "asset.save",
+    "asset.import",
+    "asset.import_folder",
+    "component.set_property",
+    "animation.create_clip",
+    "view.camera_focus",
+    "prefab.create"
+  ],
+  "repeatRuns": [
+    [
+      "node.create",
+      "scene.save",
+      "scene.create",
+      "scene.open",
+      "editor.run",
+      "editor.refresh_preview",
+      "editor.stop"
+    ],
+    [
+      "node.create",
+      "scene.save",
+      "scene.create",
+      "scene.open",
+      "editor.run",
+      "editor.refresh_preview",
+      "editor.stop"
+    ],
+    [
+      "node.create",
+      "scene.save",
+      "scene.create",
+      "scene.open",
+      "editor.run",
+      "editor.refresh_preview",
+      "editor.stop"
+    ]
+  ],
+  "animationViewRepeats": {
+    "runs": 5,
+    "checksPerRun": 35,
+    "checks": [
+      {
+        "key": "node.create",
+        "status": "pass"
+      },
+      {
+        "key": "animation.create_clip",
+        "status": "pass"
+      },
+      {
+        "key": "animation.change_sample",
+        "status": "pass"
+      },
+      {
+        "key": "animation.change_speed",
+        "status": "pass"
+      },
+      {
+        "key": "animation.change_wrap_mode",
+        "status": "pass"
+      },
+      {
+        "key": "animation.create_clip",
+        "status": "rejected-as-expected"
+      },
+      {
+        "key": "animation.batch_file",
+        "status": "pass"
+      },
+      {
+        "key": "animation.preset_list",
+        "status": "pass"
+      },
+      {
+        "key": "animation.preset",
+        "status": "pass"
+      },
+      {
+        "key": "animation.preset",
+        "status": "pass"
+      },
+      {
+        "key": "component.add",
+        "status": "pass"
+      },
+      {
+        "key": "component.set_property",
+        "status": "pass"
+      },
+      {
+        "key": "animation.query_clips",
+        "status": "pass"
+      },
+      {
+        "key": "animation.query_clip_info",
+        "status": "pass"
+      },
+      {
+        "key": "animation.play",
+        "status": "pass"
+      },
+      {
+        "key": "animation.query_state",
+        "status": "pass"
+      },
+      {
+        "key": "animation.pause",
+        "status": "pass"
+      },
+      {
+        "key": "animation.resume",
+        "status": "pass"
+      },
+      {
+        "key": "animation.stop",
+        "status": "pass"
+      },
+      {
+        "key": "view.status",
+        "status": "pass"
+      },
+      {
+        "key": "view.gizmo_tool",
+        "status": "pass"
+      },
+      {
+        "key": "view.gizmo_tool_query",
+        "status": "pass"
+      },
+      {
+        "key": "view.gizmo_tool",
+        "status": "pass"
+      },
+      {
+        "key": "view.gizmo_tool_query",
+        "status": "pass"
+      },
+      {
+        "key": "view.gizmo_tool",
+        "status": "pass"
+      },
+      {
+        "key": "view.gizmo_tool_query",
+        "status": "pass"
+      },
+      {
+        "key": "view.gizmo_tool",
+        "status": "pass"
+      },
+      {
+        "key": "view.gizmo_tool_query",
+        "status": "pass"
+      },
+      {
+        "key": "view.camera_focus",
+        "status": "rejected-as-expected"
+      },
+      {
+        "key": "view.camera_focus",
+        "status": "pass"
+      },
+      {
+        "key": "view.camera_reset",
+        "status": "pass"
+      },
+      {
+        "key": "capture.scene_snapshot",
+        "status": "pass"
+      },
+      {
+        "key": "capture.node_snapshot",
+        "status": "pass"
+      },
+      {
+        "key": "capture.screenshot",
+        "status": "pass"
+      },
+      {
+        "key": "capture.screenshot",
+        "status": "pass"
+      }
+    ]
+  }
+}

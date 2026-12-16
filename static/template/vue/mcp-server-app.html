@@ -1,0 +1,286 @@
+<div class="mcp-app" :dir="panelDir">
+    <header class="masthead">
+        <div class="identity" dir="ltr">
+            <span class="wordmark">
+                <img :src="brandIcon" width="38" height="38" alt="">vberAI
+            </span>
+            <span class="slash">/</span>
+            <span class="product">Cocos MCP 2.x</span>
+            <button type="button" class="version" :title="t('check_for_updates')" :disabled="checking" @click="checkUpdates(true)">v{{ currentPluginVersion }}</button>
+        </div>
+        <div class="actions">
+            <label class="language">
+                <mcp-icon name="globe"></mcp-icon>
+                <span>{{ t('language_switch') }}</span>
+                <mcp-icon name="down"></mcp-icon>
+                <select :value="language" @change="onLangChange" aria-label="Language">
+                    <option v-for="loc in localeOptions" :key="loc.code" :value="loc.code">{{ loc.label }}</option>
+                </select>
+            </label>
+            <button class="studio-link" type="button" @click="openStudio">
+                {{ t('open_vberai') }} <mcp-icon name="open"></mcp-icon>
+            </button>
+        </div>
+    </header>
+    <nav>
+        <button v-for="tab in ['server', 'tools', 'config', 'contact']" :key="tab" :aria-pressed="activeTab === tab"
+                :class="{ selected: activeTab === tab }" @click="switchTab(tab)">
+            <mcp-icon :name="tab"></mcp-icon>{{ t(tab + '_tab') }}
+            <small v-if="tab === 'tools'" dir="ltr">{{ enabledTools }}/{{ totalTools }}</small>
+        </button>
+    </nav>
+    <main>
+        <div class="workspace">
+            <p class="error" v-if="serverError" role="alert">{{ serverError }}</p>
+            <div v-show="activeTab === 'server'">
+                <section class="connection" :class="{ online: serverRunning }">
+                    <div class="stage">
+                        <img :src="serverArt" class="server-art" alt="">
+                        <div class="state">
+                            <h2 role="status"><i :class="{ live: serverRunning }"></i>{{ serverStatus }}</h2>
+                            <div class="metadata">
+                                <span dir="ltr">Streamable HTTP</span>
+                                <span><mcp-icon name="clients"></mcp-icon>{{ t('connections_count') }} <b>{{ connectedClients }}</b></span>
+                            </div>
+                            <div class="actions">
+                                <button :class="serverRunning ? 'stop' : 'primary'" :disabled="isProcessing" @click="changeServer(true)">
+                                    <mcp-icon :name="serverRunning ? 'stop' : 'play'"></mcp-icon>
+                                    {{ t(serverRunning ? 'stop_server' : 'start_server') }}
+                                </button>
+                                <button class="quiet" @click="switchTab('config')">{{ t('config_tab') }}<mcp-icon name="next"></mcp-icon></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="endpoint">
+                        <mcp-icon name="link"></mcp-icon>
+                        <code>{{ configServerUrl }}</code>
+                        <button @click="copyText(httpUrl)" :class="{ copied: copied === httpUrl }" :disabled="!serverRunning" :title="copied === httpUrl ? t('url_copied') : t('copy')">
+                            <mcp-icon :name="copied === httpUrl ? 'check' : 'copy'"></mcp-icon>{{ t('copy') }}
+                        </button>
+                    </div>
+                </section>
+                <p v-if="portFallback" class="warning">{{ t('port_fallback_title', portFallback.requestedPort, portFallback.actualPort) }}</p>
+                <form class="settings" @submit.prevent="changeServer(false)" @input="settingsChanged = true">
+                    <div class="section-header">
+                        <h3><mcp-icon name="settings"></mcp-icon>{{ t('server_settings_title') }}</h3>
+                        <button class="save" :class="{primary: settingsChanged}" :disabled="!settingsChanged || isProcessing">
+                            <mcp-icon name="save"></mcp-icon>{{ t('save_settings') }}
+                        </button>
+                    </div>
+                    <div class="numbers">
+                        <div v-for="field in ['port', 'maxConnections']" :key="field">
+                            <label :for="field">{{ t(field === 'port' ? 'port_label' : 'max_connections_label') }}</label>
+                            <div class="stepper" dir="ltr">
+                                <input :id="field" type="number" :min="field === 'port' ? 1024 : 1" :max="field === 'port' ? 65535 : 100" required v-model.number="settings[field]">
+                                <button type="button" @click="adjust(field, -1)" :aria-label="'− ' + t(field === 'port' ? 'port_label' : 'max_connections_label')">−</button>
+                                <button type="button" @click="adjust(field, 1)" :aria-label="'+ ' + t(field === 'port' ? 'port_label' : 'max_connections_label')">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <label class="preference">
+                        <mcp-icon name="power"></mcp-icon>
+                        <span>{{ t('auto_start_label') }}<small>{{ t('startup_help') }}</small></span>
+                        <input type="checkbox" role="switch" v-model="settings.autoStart">
+                    </label>
+                    <label class="preference">
+                        <mcp-icon name="network"></mcp-icon>
+                        <span>{{ t('lan_access_label') }}<small>{{ t('lan_help') }}</small></span>
+                        <input type="checkbox" role="switch" v-model="settings.allowLanAccess">
+                    </label>
+                    <div class="warning" v-if="settings.allowLanAccess">
+                        {{ t('lan_access_warning') }} <code v-if="lanUrl">{{ lanUrl }}</code>
+                    </div>
+                </form>
+                <div class="preference update-controls">
+                    <mcp-icon name="refresh"></mcp-icon>
+                    <label for="auto-check">{{ t('update_auto') }}<small>vberAI · Cocos MCP 2.x v{{ currentPluginVersion }}</small></label>
+                    <button :disabled="checking" :aria-busy="checking" @click="checkUpdates(true)">
+                        <span v-if="checking" class="update-spinner" aria-hidden="true"></span>
+                        {{ checking ? t('update_checking') : t('check_for_updates') }}
+                    </button>
+                    <input id="auto-check" type="checkbox" role="switch" :checked="autoCheck" @change="setAutoCheck($event.target.checked)">
+                </div>
+                <p v-if="updateSaveFailed" class="error" role="alert">{{ t('config_operation_failed') }}</p>
+                <aside class="studio-example">
+                    <span class="studio-art" aria-hidden="true">
+                        <img v-for="(src, index) in studioImages" :key="index" :src="src" alt="">
+                    </span>
+                    <span class="studio-copy">
+                        <strong>{{ t('studio_title') }}</strong>
+                        <span>{{ t('studio_summary') }}</span>
+                    </span>
+                    <button type="button" class="studio-action" @click="openStudio">{{ t('open_vberai') }}<mcp-icon name="open"></mcp-icon></button>
+                </aside>
+            </div>
+            <section v-show="activeTab === 'tools'" class="tools">
+                <div class="section-header">
+                    <h3>{{ t('available_tools') }}<small dir="ltr">{{ enabledTools }} / {{ totalTools }}</small></h3>
+                    <button @click="openManager" :title="t('open_tool_manager')"><mcp-icon name="scene"></mcp-icon>{{ t('profiles') }}<mcp-icon name="open"></mcp-icon></button>
+                </div>
+                <section class="profiles" v-if="showProfiles">
+                    <div class="actions">
+                        <select :aria-label="t('current_config')" :value="profileId" @change="editProfile(''); runProfile('select', $event.target.value)">
+                            <option v-for="p in profiles" :key="p.id" :value="p.id">{{ profileLabel(p) }}</option>
+                        </select>
+                        <button v-for="(key, mode) in { create:'create_config', rename:'edit_config', import:'import_config', export:'export_config', delete:'delete_config' }"
+                                :key="mode" :class="{danger: mode === 'delete'}" @click="mode === 'export' ? runProfile('export') : editProfile(mode)">{{ t(key) }}</button>
+                    </div>
+                    <form v-if="operation" @submit.prevent="runProfile(operation)">
+                        <textarea v-if="operation === 'import'" v-model="draft" placeholder="JSON" aria-label="JSON" required></textarea>
+                        <p v-else-if="operation === 'delete'">{{ t('delete_config_confirm', profileLabel(activeProfile)) }}</p>
+                        <input v-else v-model="draft" :placeholder="t('config_name')" :aria-label="t('config_name')" maxlength="80" required>
+                        <div class="actions">
+                            <button type="button" @click="editProfile('')">{{ t('cancel') }}</button>
+                            <button class="primary" :disabled="operation !== 'delete' && !draft.trim()">{{ t(operation === 'delete' ? 'confirm_delete' : 'save_changes') }}</button>
+                        </div>
+                    </form>
+                    <p v-if="profileMessage" role="status">{{ profileMessage }}</p>
+                </section>
+                <div class="tool-filter">
+                    <label class="search">
+                        <mcp-icon name="search"></mcp-icon>
+                        <input type="search" v-model="search" :placeholder="t('search_tools')" :aria-label="t('search_tools')">
+                    </label>
+                    <div class="actions">
+                        <button @click="setTools(true)" :disabled="!filteredTools.length">{{ t('select_all') }}</button>
+                        <button @click="setTools(false)" :disabled="!filteredTools.length">{{ t('deselect_all') }}</button>
+                    </div>
+                </div>
+                <div class="tool-grid">
+                    <div class="tool" :class="{ enabled: tool.enabled }" v-for="tool in filteredTools" :key="tool.name">
+                        <details>
+                            <summary><mcp-icon :name="tool.name"></mcp-icon><code>cocos_{{ tool.name }}</code><mcp-icon name="down"></mcp-icon></summary>
+                            <p>{{ tool.description }}</p>
+                        </details>
+                        <input type="checkbox" role="switch" :aria-label="'cocos_' + tool.name" :checked="tool.enabled" @change="setTools($event.target.checked, tool)">
+                    </div>
+                </div>
+                <p v-if="!filteredTools.length" class="empty">{{ t('no_results') }}</p>
+            </section>
+            <section v-show="activeTab === 'config'" class="quick-config">
+                <div class="section-header">
+                    <h3>{{ t('quick_config_title') }}</h3>
+                    <div class="status"><i :class="{ live: serverRunning }"></i>{{ serverStatus }}</div>
+                </div>
+                <div class="connection-fields">
+                    <label>{{ t('server_name_label') }}<input v-model.trim="configServerName" @change="loadConfigStatus" placeholder="cocos-creator-2x" maxlength="128"></label>
+                    <label>{{ t('server_address') }}<code>{{ configServerUrl }}</code></label>
+                </div>
+                <div class="mode">
+                    <button v-for="mode in ['auto', 'manual']" :key="mode" @click="configMode = mode" :aria-pressed="configMode === mode">
+                        <mcp-icon :name="mode === 'auto' ? 'config' : 'code'"></mcp-icon>
+                        {{ t(mode === 'auto' ? 'auto_config_title' : 'manual_config_title') }}
+                    </button>
+                </div>
+                <p class="feedback" v-if="configLogs.length" role="status" :class="configLogs[0].type">{{ configLogs[0].message }}</p>
+                <section v-if="configMode === 'auto'">
+                    <div class="section-header">
+                        <p>{{ t('auto_config_note') }}</p>
+                        <div class="actions">
+                            <button @click="addToAllIDE" :disabled="!serverRunning">{{ t('add_all') }}</button>
+                            <button @click="removeFromAllIDE" class="danger" :disabled="!ideClients.some(c => c.exists)">{{ t('remove_all') }}</button>
+                        </div>
+                    </div>
+                    <div class="client-list">
+                        <div v-for="client in ideClients" :key="client.clientType" class="client-item">
+                            <div class="client-info">
+                                <b class="client-name">{{ client.clientName }}</b>
+                                <small v-if="client.conflict">{{ t('config_result_exists', configServerName) }}</small>
+                                <small v-else :class="{ success: client.exists }">{{ client.exists ? t('configured') : t('not_configured') }}</small>
+                            </div>
+                            <div class="actions">
+                                <button v-if="client.exists" @click="removeFromClient(client.clientType)" class="danger">{{ t('delete_btn') }}</button>
+                                <button v-else @click="addToClient(client.clientType)" class="add" :disabled="!serverRunning || client.conflict">{{ t('auto_config_btn') }}</button>
+                                <button @click="copyClientConfig(client.clientType)" :aria-label="t('copy_config')" :title="t('copy_config')"><mcp-icon name="copy"></mcp-icon></button>
+                                <button @click="openConfigFile(client.configPath)" :aria-label="t('open_config')" :title="t('open_config') + ' · ' + client.configPath"><mcp-icon name="asset"></mcp-icon></button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section v-else>
+                    <div class="section-header">
+                        <p>{{ t('manual_config_note') }}</p>
+                        <button @click="refreshCLICommands">{{ t('refresh_commands') }}</button>
+                    </div>
+                    <div class="actions scope">
+                        <span>{{ t('config_scope') }}</span>
+                        <button v-for="scope in ['user', 'project']" :key="scope" @click="cliScope = scope" :aria-pressed="cliScope === scope">
+                            {{ t(scope === 'user' ? 'scope_user' : 'scope_project') }}
+                        </button>
+                    </div>
+                    <div class="cli-item" v-for="cli in ['claude', 'gemini']" :key="cli">
+                        <div class="section-header">
+                            <b>{{ cli === 'claude' ? 'Claude CLI' : 'Gemini CLI' }}</b>
+                            <button @click="copyCLICommand(cli)"><mcp-icon name="copy"></mcp-icon>{{ t('copy') }}</button>
+                        </div>
+                        <pre>{{ cliCommands[cli] }}</pre>
+                    </div>
+                </section>
+                <details class="config-log">
+                    <summary>{{ t('operation_log') }} · {{ configLogs.length }}</summary>
+                    <div v-for="(log, index) in configLogs" :key="index" class="log-item" :class="log.type">
+                        <small>{{ log.time }}</small> {{ log.message }}
+                    </div>
+                    <small v-if="!configLogs.length">{{ t('no_logs') }}</small>
+                </details>
+            </section>
+            <section v-if="activeTab === 'contact'" class="contact-page" aria-labelledby="contact-title">
+                <div class="contact-copy">
+                    <div class="contact-mark" dir="ltr"><mcp-icon name="contact"></mcp-icon>Aaron · vberAI</div>
+                    <h2 id="contact-title">{{ t('contact_title') }}</h2>
+                    <p>{{ t('contact_note') }}</p>
+                    <div class="contact-mail" dir="ltr">
+                        <a :href="'mailto:' + email" @click.prevent="openExternalUrl($event.currentTarget.href)">{{ email }}</a>
+                        <button :title="t('copy')" :aria-label="t('copy') + ' ' + email" @click="copyText(email)">
+                            <mcp-icon :name="copied === email ? 'check' : 'copy'"></mcp-icon>
+                        </button>
+                    </div>
+                </div>
+                <img class="wechat-code" :src="wechatImage" :alt="t('contact_qr')" width="288" height="367">
+            </section>
+        </div>
+    </main>
+    <dialog class="release-dialog" ref="updateDialog" aria-labelledby="release-title" aria-describedby="release-detail">
+        <div class="release-hero">
+            <img :src="serverArt" alt="" class="release-art">
+            <div class="release-brand" dir="ltr">
+                <img :src="brandIcon" alt="" width="30" height="30"><strong>vberAI</strong>
+                <span aria-hidden="true">/</span> Cocos MCP 2.x
+            </div>
+            <h2 id="release-title" role="status" tabindex="-1" autofocus>
+                <template v-if="checking">
+                    <span class="update-spinner" aria-hidden="true"></span>{{ t('update_checking') }}
+                </template>
+                <template v-else-if="update?.status === 'available'">
+                    {{ t('update_available_title') }} <bdi dir="ltr">v{{ update.latestVersion }}</bdi>
+                </template>
+                <template v-else-if="update?.status === 'current'">
+                    <mcp-icon name="verified"></mcp-icon>{{ t('update_no_update') }}
+                </template>
+                <template v-else>
+                    <mcp-icon name="alert" class="release-warning"></mcp-icon>{{ t('update_failed') }}
+                </template>
+            </h2>
+            <p id="release-detail">{{ t('update_installed') }} <bdi dir="ltr">v{{ currentPluginVersion }}</bdi></p>
+        </div>
+        <div v-if="update?.status === 'available' || (update?.status === 'current' && update.latestVersion === currentPluginVersion && update.changelog)" class="release-notes">
+            <h3><mcp-icon name="notes"></mcp-icon>{{ t('update_changelog') }}</h3>
+            <p dir="auto">{{ update.changelog || t('update_changelog_empty') }}</p>
+        </div>
+        <div class="actions">
+            <button v-if="update?.status === 'available'" class="quiet" @click="skipUpdate">{{ t('update_skip_version', update.latestVersion) }}</button>
+            <button @click="updateDialog.close()">{{ t('update_close') }}</button>
+            <button v-if="update?.status === 'error'" class="primary" :disabled="checking" @click="checkUpdates(true)">
+                <mcp-icon name="refresh"></mcp-icon>{{ t('update_retry') }}
+            </button>
+            <button v-else-if="update?.status === 'available'" class="primary" @click="openExternalUrl(update.downloadUrl)">
+                {{ t('update_download') }}<mcp-icon name="open"></mcp-icon>
+            </button>
+        </div>
+    </dialog>
+    <footer dir="ltr">
+        <span><mcp-icon name="code"></mcp-icon>MCP 2025-03-26</span>
+        <a href="https://github.com/DaxianLee/cocos2x-mcp-server/issues" @click.prevent="openExternalUrl($event.currentTarget.href)"><mcp-icon name="issue"></mcp-icon>Issues</a>
+        <a href="https://github.com/DaxianLee/cocos2x-mcp-server" @click.prevent="openExternalUrl($event.currentTarget.href)">GitHub<mcp-icon name="open"></mcp-icon></a>
+    </footer>
+</div>
